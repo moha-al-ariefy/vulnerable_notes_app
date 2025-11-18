@@ -1,0 +1,57 @@
+name: vulnerable_notes_app
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+# For VULN: Excessive Permissions
+  permission_handler: ^11.0.0 
+
+  cupertino_icons: ^1.0.8
+  
+  # For VULN #3: Insecure Data Storage
+  shared_preferences: ^2.0.15 
+  
+  # For VULN #4: Insecure Communication
+  http: ^0.13.5 
+  
+  # For VULN #2: Insecure Location Logging
+  geolocator: ^9.0.2 
+  
+  # --- THESE ARE THE FIXED LINES ---
+  # For VULN #9: XSS via WebView (Updated to v4 to match main.dart)
+  webview_flutter: ^4.7.0 
+  
+  # Platform-specific implementation for VULN #9 (Updated to v3)
+  webview_flutter_android: ^3.15.0 
+  
+  # For VULN #11: Path Traversal
+  path_provider: ^2.0.11
+  
+  url_launcher: ^6.1.11 # Or latest version
+  intl: ^0.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0 
+
+flutter:
+  uses-material-design: true
+  
+  # (All the commented-out font/asset stuff remains the same)
+  # assets:
+  #   - images/a_dot_burr.jpeg
+
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+
